@@ -1,0 +1,37 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "U:\\T\u00E9l\u00E9chargements\\B2_dev\\poker\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{F9F88679-431E-344A-0F5D-5BE3EA3230D4}|poker\\poker.csproj|u:\\t\u00E9l\u00E9chargements\\b2_dev\\poker\\poker\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{F9F88679-431E-344A-0F5D-5BE3EA3230D4}|poker\\poker.csproj|solutionrelative:poker\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 0,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "Program.cs",
+              "DocumentMoniker": "U:\\T\u00E9l\u00E9chargements\\B2_dev\\poker\\poker\\Program.cs",
+              "RelativeDocumentMoniker": "poker\\Program.cs",
+              "ToolTip": "U:\\T\u00E9l\u00E9chargements\\B2_dev\\poker\\poker\\Program.cs",
+              "RelativeToolTip": "poker\\Program.cs",
+              "ViewState": "AgIAABYAAAAAAAAAAAAgwAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-03-04T13:53:35.747Z",
+              "EditorCaption": ""
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "profiles": {
+    "poker": {
+      "commandName": "Project",
+      "workingDirectory": "U:\\Téléchargements\\B2_dev\\poker"
+    }
+  }
+}
