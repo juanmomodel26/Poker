@@ -423,94 +423,116 @@ namespace poker
                     string nom = "";
                     //BinaryWriter f;
                     SetConsoleTextAttribute(hConsole, 014);
-                    
                     Console.Write("Enregistrer le Jeu ? (O/N) : ");
                     try
                     {
                         enregister = char.Parse(Console.ReadLine());
                         enregister = Char.ToUpper(enregister);
                     }
-                    catch(Exception e) 
-                    {
-                        Console.WriteLine(e.Message);
-                    }
+                    catch (Exception e) { Console.WriteLine(e.Message); }
+
+
                     if (enregister == 'O')
                     {
                         //const string fileName = "scores.txt";
                         Console.WriteLine("Vous pouvez saisir votre nom (ou pseudo) : ");
                         nom = Console.ReadLine();
-                        string[] cartes = new string[5]; // variabe dans laquelle est stocké les valeurs de couleur et valeur d'une carte
-                        
+                        string[] carte = new string[5];
                         for (int j = 0; j < 5; j++)
                         {
                             if (MonJeu[j].famille == '\u2665')
-                            {
-                                cartes[j] = "3," + MonJeu[j].valeur;
-                            }
+                                carte[j] = "3," + MonJeu[j].valeur;
                             if (MonJeu[j].famille == '\u2666')
-                            {
-                                cartes[j] = "4," + MonJeu[j].valeur;
-                            }
+                                carte[j] = "4," + MonJeu[j].valeur;
                             if (MonJeu[j].famille == '\u2663')
-                            {
-                                cartes[j] = "5," + MonJeu[j].valeur;
-                            }
+                                carte[j] = "5," + MonJeu[j].valeur;
                             if (MonJeu[j].famille == '\u2660')
-                            {
-                                cartes[j] = "6," + MonJeu[j].valeur;
-                            }
+                                carte[j] = "6," + MonJeu[j].valeur;
 
                         }
 
                         using (StreamWriter f = new StreamWriter("scores.txt", true))
                         {
-                            f.WriteLine(Chiffrement(nom + " _ " + cherche_combinaison(ref MonJeu).ToString())); // affiche le nom du joueur, et la combinaison de la main 
-                            f.WriteLine(Chiffrement(string.Join("; ",cartes))); // ajoute les cartes stocké 
+                            f.WriteLine(Chiffrement(nom + " _ " + cherche_combinaison(ref MonJeu).ToString()));
+                            f.WriteLine(Chiffrement(string.Join(';', carte)));
                         }
-                        Console.WriteLine("Scores enregistrée");
+                        Console.WriteLine("Score enregistre!");
                         Console.ReadKey();
                     }
 
                 }
                 if (reponse == "2")
                 {
+                   
                     if (File.Exists("scores.txt"))
                     {
                         SetConsoleTextAttribute(hConsole, 014);
-                        Console.WriteLine("======= SCORE ========");
+                        Console.WriteLine("========SCORES======\n");
 
-                        string[] lines = File.ReadAllLines("scores.txt"); // crée un tableau pour mettre les valeurs de chaques lignes du fichier
-                        foreach (string line in lines) 
+                        string[] lines = File.ReadAllLines("scores.txt");
+                        foreach (string line in lines)
                         {
-                            string dechiffrement = Dechiffrement(line); // déchiffre les valeurs lignes par lignes
-                            for (int i = 0; i < dechiffrement.Length; i++) // déchiffre tout les caracteres de la ligne
+                            string dechiffrer = Dechiffrement(line);
+                            if (dechiffrer.Contains(","))
                             {
-                                char c = dechiffrement[i];
-                                Console.Write(c); 
+
+                                string[] parts = dechiffrer.Split(';');
+                                for (int i = 0; i < 5; i++)
+                                {
+                                    string[] cardData = parts[i].Split(',');
+
+                                    MonJeu[i].valeur = char.Parse(cardData[1]);
+
+                                    if (cardData[0] == "3")
+                                        MonJeu[i].famille = '\u2665';
+                                    if (cardData[0] == "4")
+                                        MonJeu[i].famille = '\u2666';
+                                    if (cardData[0] == "5")
+                                        MonJeu[i].famille = '\u2663';
+                                    if (cardData[0] == "6")
+                                        MonJeu[i].famille = '\u2660';
+
+
+                                    Console.WriteLine();
+                                    Console.WriteLine();
+                                    Console.WriteLine();
+                                    Console.WriteLine();
+                                    Console.WriteLine();
+                                    
+
+                                }
+                                affichageCarte(ref MonJeu[0]);
+                               
                             }
-                            Console.WriteLine();//affiche les nouvelles lignes dechiffre 
+                            else
+                            {
+                                Console.WriteLine(dechiffrer);
+                            }
 
                         }
-
-
-                        Console.WriteLine("appuyez sur une touche pour continuer");
+                        Console.WriteLine("\n APPuyez sur une touche ");
                         Console.ReadKey();
+                        Console.SetCursorPosition(0, 0);
+                        Console.Clear();
+                        
                     }
-                    
                     else
                     {
-                        
-                        Console.WriteLine(" Vous n'avez pas de score enregistrée");
+                        Console.WriteLine("Ps de score enregistre : ");
                         Console.ReadKey();
+                        
                     }
+
                 }
 
                 if (reponse == "3")
                     break;
 
             }
+
             Console.Clear();
             Console.ReadKey();
         }
     }
 }
+
